@@ -54,3 +54,15 @@ git push origin main     # 把你的改动推回自己的 fork
 ```
 
 也可以直接在 GitHub 网页上编辑 `yaml/ACL4SSR_Author_Ruleset.yaml`，保存即生效（Raw 地址会自动更新）。
+
+### ACL4SSR_Author_Ruleset.yaml
+
+Rule providers mirrored from the author repo `ACL4SSR/ACL4SSR` (`master` branch), with every provider forced through **DIRECT**.
+
+- Key: `rule-providers!` (whole-key replacement of `rule-providers`) - 31 providers, no `rules` section.
+- Source: `https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/<Name>.list`
+- Each provider carries `proxy: DIRECT` so rule-set downloads bypass the proxy groups (mihomo supports `proxy` on rule-providers; verified against `MetaCubeX/mihomo@Meta`).
+- `ChinaDomain` uses `behavior: domain`, `ChinaCompanyIp` uses `behavior: ipcidr`, the rest use `behavior: classical`.
+- `AI-MIX` is stored as `./ruleset/AI.list` (upstream file is `Clash/Ruleset/AI.list`).
+- Import it **after** `ACL4SSR_Online_Full_WithIcon.yaml`: a global override that comes later replaces `rule-providers` as a whole, so ordering matters.
+- Remote overrides are **snapshots**: Mihomo Party does not auto-update an override entry - click the refresh icon on the card to pull it again. The rule-set content itself does refresh on its own every `interval` (86400s).

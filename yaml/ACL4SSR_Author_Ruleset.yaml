@@ -11,6 +11,8 @@
 # 仅 url 由镜像 testingcf.jsdelivr.net 换成作者仓库 raw.githubusercontent.com。
 # 本文件不含 rules 段，规则仍由既有 ACL4SSR 覆写提供。
 
+# Each provider carries 'proxy: DIRECT' so rule-set downloads bypass the proxy group
+# (mihomo supports provider-level proxy field; verified against MetaCubeX/mihomo@Meta)
 rule-providers!:
   LocalAreaNetwork:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
@@ -19,6 +21,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   UnBan:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list
     path: ./ruleset/UnBan.list
@@ -26,6 +29,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   BanAD:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
     path: ./ruleset/BanAD.list
@@ -33,6 +37,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   BanProgramAD:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list
     path: ./ruleset/BanProgramAD.list
@@ -40,6 +45,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   GoogleFCM:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
     path: ./ruleset/GoogleFCM.list
@@ -47,6 +53,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   GoogleCN:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list
     path: ./ruleset/GoogleCN.list
@@ -54,6 +61,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   SteamCN:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list
     path: ./ruleset/SteamCN.list
@@ -61,6 +69,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   AI-MIX:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list
     path: ./ruleset/AI.list
@@ -68,6 +77,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Bing:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Bing.list
     path: ./ruleset/Bing.list
@@ -75,6 +85,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   OneDrive:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/OneDrive.list
     path: ./ruleset/OneDrive.list
@@ -82,6 +93,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Microsoft:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list
     path: ./ruleset/Microsoft.list
@@ -89,6 +101,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Apple:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
     path: ./ruleset/Apple.list
@@ -96,6 +109,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Telegram:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list
     path: ./ruleset/Telegram.list
@@ -103,6 +117,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   OpenAi:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list
     path: ./ruleset/OpenAi.list
@@ -110,6 +125,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   NetEaseMusic:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/NetEaseMusic.list
     path: ./ruleset/NetEaseMusic.list
@@ -117,6 +133,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Epic:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Epic.list
     path: ./ruleset/Epic.list
@@ -124,6 +141,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Origin:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Origin.list
     path: ./ruleset/Origin.list
@@ -131,6 +149,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Sony:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Sony.list
     path: ./ruleset/Sony.list
@@ -138,6 +157,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Steam:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list
     path: ./ruleset/Steam.list
@@ -145,6 +165,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Nintendo:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Nintendo.list
     path: ./ruleset/Nintendo.list
@@ -152,6 +173,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   YouTube:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list
     path: ./ruleset/YouTube.list
@@ -159,6 +181,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Netflix:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list
     path: ./ruleset/Netflix.list
@@ -166,6 +189,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Bahamut:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bahamut.list
     path: ./ruleset/Bahamut.list
@@ -173,6 +197,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   BilibiliHMT:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list
     path: ./ruleset/BilibiliHMT.list
@@ -180,6 +205,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Bilibili:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list
     path: ./ruleset/Bilibili.list
@@ -187,6 +213,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   ChinaMedia:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list
     path: ./ruleset/ChinaMedia.list
@@ -194,6 +221,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   ProxyMedia:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list
     path: ./ruleset/ProxyMedia.list
@@ -201,6 +229,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   ProxyGFWlist:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
     path: ./ruleset/ProxyGFWlist.list
@@ -208,6 +237,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   ChinaDomain:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
     path: ./ruleset/ChinaDomain.list
@@ -215,6 +245,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   ChinaCompanyIp:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
     path: ./ruleset/ChinaCompanyIp.list
@@ -222,6 +253,7 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
   Download:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
     path: ./ruleset/Download.list
@@ -229,3 +261,4 @@ rule-providers!:
     interval: 86400
     format: text
     type: http
+    proxy: DIRECT
