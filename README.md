@@ -27,22 +27,38 @@
 
 ## ACL4SSR 官方规则集覆写（ACL4SSR_Author_Ruleset.yaml）
 
-本仓库（fork 自 `mihomo-party-org/override-hub`）新增的覆写条目：把 ACL4SSR 的 31 个 rule-provider 下载地址换成**作者仓库的原始地址**，而不是 jsDelivr 镜像。
+本仓库（fork 自 `mihomo-party-org/override-hub`）新增的覆写条目：**自包含版 ACL4SSR 规则系统**，开启这一条即可，不依赖 `ACL4SSR_Online_Full_WithIcon.yaml`。
 
 - 文件：[yaml/ACL4SSR_Author_Ruleset.yaml](yaml/ACL4SSR_Author_Ruleset.yaml)
 - Raw 直连：`https://raw.githubusercontent.com/H0NG1Y/override-hub/main/yaml/ACL4SSR_Author_Ruleset.yaml`
-- 指向的规则集上游仓库：https://github.com/ACL4SSR/ACL4SSR （作者原始配置 `Clash/config/ACL4SSR_Online_Full.ini`，正好 31 条 `ruleset=`）
+- 规则集上游仓库：https://github.com/ACL4SSR/ACL4SSR （作者原始配置 `Clash/config/ACL4SSR_Online_Full.ini`，正好 31 条 `ruleset=`）
 
-### 它做了什么
+### 它做了什么（v3 · standalone）
 
-用 `rule-providers!`（键名以 `!` 结尾 = 整体替换该键）重写 31 个 rule-provider 的 `url`，改为 `https://raw.githubusercontent.com/ACL4SSR/ACL4SSR@master/Clash/...`。provider 名单、`path`、`behavior`、`interval`、`format`、`type` 与 `ACL4SSR_Online_Full_WithIcon.yaml` 完全一致；**不含 rules 段**，分流规则仍由既有 ACL4SSR 覆写提供。
+顶层三个键，**一条覆写即可跑起完整 ACL4SSR 分流**：
+
+| 键 | 含义 |
+|---|---|
+| `proxy-groups:` | 31 个策略组，**逐字**取自 `ACL4SSR_Online_Full_WithIcon.yaml`（整体替换订阅自带的策略组） |
+| `rule-providers!:` | 31 个 rule-provider（`!` = 整体替换该键），每个都带 `proxy: DIRECT` |
+| `rules:` | 33 条分流规则，**逐字**取自 ACL4SSR（31 条 `RULE-SET` + `GEOIP,CN` + `MATCH`） |
+
+- 规则集下载地址走 **`https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/...`**，并给每个 provider 加 `proxy: DIRECT` → 规则集下载**直连、不吃代理节点**（mihomo 支持 provider 级 `proxy` 字段，见 `rules/provider/parse.go` → `resource.NewHTTPVehicle`）。
+- 为什么不用 `raw.githubusercontent.com`：该主机**直连会被 reset**（`cdn.jsdelivr.net` 同理），直连实测不通；`testingcf.jsdelivr.net` 直连 618ms 可用，且 31 个规则集与 upstream 逐条 md5 比对 **31/31 一致**。
+- `ChinaDomain` 用 `behavior: domain`，`ChinaCompanyIp` 用 `behavior: ipcidr`，其余 `classical`；`AI-MIX` 的 path 是 `./ruleset/AI.list`（上游文件实为 `Clash/Ruleset/AI.list`）。
+- **键名注意**：Mihomo Party 的 `deepMerge` 对**数组**键不剥离尾部 `!`，所以 `rules` / `proxy-groups` 必须写成**无标记**形式（整体替换）；只有对象键 `rule-providers` 才用 `!`。
 
 ### 怎么用
 
-1. Clash Party → 左侧「覆写」→ **新建** → 类型选 **远程文件** → url 填上面的 Raw 直连地址。
+1. Clash Party → 左侧「覆写」→ **新建** → 类型选 **远程文件** → url 填上面的 Raw 直连地址（或类型选「本地文件」指向本地副本）。
 2. 勾选 **全局应用（global）**，保存。
-3. **把这一条拖到 `ACL4SSR_Online_Full_WithIcon` 下面（列表末尾）** —— 顺序是硬要求：覆写按列表顺序应用，而 `ACL4SSR_Online_Full_WithIcon` 里的 `rule-providers` 是无标记数组（整体替换），排在它前面的条目会被直接抹掉。
-4. 重启 Clash Party。生成的 `config.yaml` 里 31 个 provider 的 `url` 应全部变为 `raw.githubusercontent.com`，`rules` 数量保持不变。
+3. **停用 `ACL4SSR_Online_Full_WithIcon`**（本条目已包含它的 groups + rules，两条同时启用会让同一数组被整体替换两次，最终结果取决于条目顺序）。
+4. 重启 Clash Party。生成的 `work\<订阅>\config.yaml` 里应看到：`rules` = 33 条（31×RULE-SET + GEOIP + MATCH）、`proxy-groups` = 31 个、31 个 provider 的 `url` 全部指向 `testingcf.jsdelivr.net` 且带 `proxy: DIRECT`。
+5. 想立刻拉最新规则集，可在 mihomo 控制器上刷新单个 provider：`PUT http://127.0.0.1:9090/providers/rules/<Name>`。
+
+### 组名不能改
+
+`smart-core-override`（全局启用、最后应用）按**组名**匹配改写规则的 target（如 `自动选择` → `自动选择(Smart Group)`，以及 6 个国家组）。组名一个字符都不能改，否则改写后指向不存在的组，内核起不来。
 
 ### 以后怎么更新
 
@@ -55,14 +71,5 @@ git push origin main     # 把你的改动推回自己的 fork
 
 也可以直接在 GitHub 网页上编辑 `yaml/ACL4SSR_Author_Ruleset.yaml`，保存即生效（Raw 地址会自动更新）。
 
-### ACL4SSR_Author_Ruleset.yaml
+> 远程覆写是**快照**：Mihomo Party 不会自动更新覆写条目，需要在卡片上点刷新图标重新拉取；规则集内容本身靠 provider 的 `interval: 86400` 每天自动更新。
 
-Rule providers mirrored from the author repo `ACL4SSR/ACL4SSR` (`master` branch), with every provider forced through **DIRECT**.
-
-- Key: `rule-providers!` (whole-key replacement of `rule-providers`) - 31 providers, no `rules` section.
-- Source: `https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/<Name>.list`
-- Each provider carries `proxy: DIRECT` so rule-set downloads bypass the proxy groups (mihomo supports `proxy` on rule-providers; verified against `MetaCubeX/mihomo@Meta`).
-- `ChinaDomain` uses `behavior: domain`, `ChinaCompanyIp` uses `behavior: ipcidr`, the rest use `behavior: classical`.
-- `AI-MIX` is stored as `./ruleset/AI.list` (upstream file is `Clash/Ruleset/AI.list`).
-- Import it **after** `ACL4SSR_Online_Full_WithIcon.yaml`: a global override that comes later replaces `rule-providers` as a whole, so ordering matters.
-- Remote overrides are **snapshots**: Mihomo Party does not auto-update an override entry - click the refresh icon on the card to pull it again. The rule-set content itself does refresh on its own every `interval` (86400s).
