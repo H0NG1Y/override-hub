@@ -1,23 +1,20 @@
 # ACL4SSR official rule-set - standalone override (v3)
-
+#
 # Self-contained: enabling THIS override ALONE gives the full ACL4SSR rule system.
-# It does NOT depend on the existing ACL4SSR_Online_Full_WithIcon override (196ae54c930).
-
-# Top-level keys and Mihomo Party deepMerge semantics (app.asar out/main/index.js:4701-4730):
+# It does NOT depend on the existing ACL4SSR_Online_Full_WithIcon override.
+#
+# Top-level keys and Clash Party deepMerge semantics:
 #   proxy-groups  : array, NO marker  -> whole-replace the subscription proxy-groups (31 groups, copied verbatim from ACL4SSR)
 #   rule-providers!: object key ending with ! -> whole-replace that key (31 providers)
 #   rules         : array, NO marker  -> whole-replace the subscription rules (33 entries, copied verbatim from ACL4SSR)
-#   NOTE: in deepMerge the array branch never strips a trailing "!", so rules / proxy-groups
-#         MUST NOT be written as "rules!" / "proxy-groups!" (that would create dead keys).
-
+#   NOTE: deepMerge never strips a trailing "!" on array keys, so rules / proxy-groups
+#         must NOT be written as "rules!" / "proxy-groups!" (that would create dead keys).
+#
 # Provider url points at the jsDelivr mirror testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/...
-#   and every provider carries proxy: DIRECT, so rule-set downloads bypass the proxy group
-#   (mihomo supports a provider-level proxy field: rules/provider/parse.go -> resource.NewHTTPVehicle).
-
-# Source: proxy-groups and rules are copied VERBATIM from override\196ae54c930.yaml
-#   (proxy-groups lines 1-338, rules lines 559-592); provider names/paths/behavior/interval/format/type match ACL4SSR.
-
-# Usage: Clash Party -> Override -> New -> Local File -> pick this file -> enable "global" -> save and restart.
+# and every provider carries proxy: DIRECT, so rule-set downloads bypass the proxy group.
+# Source: proxy-groups and rules are copied VERBATIM from ACL4SSR_Online_Full_WithIcon.yaml.
+#
+# Usage: Clash Party -> Override -> New -> Remote File -> paste the raw url -> enable "global" -> save and restart.
 
 proxy-groups:
   - name: 节点选择
