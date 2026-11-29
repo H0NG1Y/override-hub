@@ -17,7 +17,7 @@
 
 [添加直连规则.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/%E6%B7%BB%E5%8A%A0%E7%9B%B4%E8%BF%9E%E8%A7%84%E5%88%99.yaml)
 
-[ACL4SSR_Author_Ruleset.yaml](https://raw.githubusercontent.com/H0NG1Y/override-hub/main/yaml/ACL4SSR_Author_Ruleset.yaml)（自包含版，开这一条即可）
+[ACL4SSR_Author_Ruleset.yaml](https://raw.githubusercontent.com/H0NG1Y/override-hub/main/yaml/ACL4SSR_Author_Ruleset.yaml)
 
 ### JavaScript
 
